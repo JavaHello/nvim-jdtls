@@ -860,7 +860,7 @@ if not vim.lsp.handlers['workspace/executeClientCommand'] then
     if fn then
       local ok, result = pcall(fn, params.arguments, ctx)
       if ok then
-        return result
+        return result and result or vim.NIL
       else
         return vim.lsp.rpc_response_error(vim.lsp.protocol.ErrorCodes.InternalError, result)
       end
